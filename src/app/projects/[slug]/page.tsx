@@ -19,6 +19,7 @@ import Quote from '../../../../public/img/icons/quote.svg';
 import Link from 'next/link';
 import { Promise } from '@/components/ui/organisms/Promise/Promise.tsx';
 import { ProjectHeader } from '@/components/ui/organisms/Header/ProjectHeader.tsx';
+import { DeviceImage } from '@/components/ui/molecules/DeviceImage/DeviceImage';
 
 export default function Page({ params }: { params: { slug: string } }) {
   const data = projectEntries.find((x) => slugify(x.key) === params.slug);
@@ -60,11 +61,13 @@ export default function Page({ params }: { params: { slug: string } }) {
             <div className="text-md mr-12 mt-4 font-light [text-wrap:balance] first-letter:ml-[-2px] sm:mr-12 sm:text-lg lg:text-xl">
               {data.title2}
             </div>
-            <Link href={data.downloadUrl} target={'_blank'} className={'hover:!no-underline'}>
-              <Button variant={'secondary'} className={'z-10 mt-8'}>
-                Download Case Study
-              </Button>
-            </Link>
+            {data.downloadUrl && (
+              <Link href={data.downloadUrl} target={'_blank'} className={'hover:!no-underline'}>
+                <Button variant={'secondary'} className={'z-10 mt-8'}>
+                  Download Case Study
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
         <div className={'m-0 py-8'}>
@@ -80,27 +83,47 @@ export default function Page({ params }: { params: { slug: string } }) {
             <div className={'text-lg'}>{data.executiveSummary}</div>
           </div>
         </div>
-        <div className={'relative grid grid-cols-6 overflow-hidden'}>
+        {data.devices ? (
           <div
-            className={`relative col-span-6 flex min-h-[250px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat sm:min-h-[350px] md:col-span-3 md:min-h-[500px] lg:col-span-2 bg-project${data.key}1`}
+            className={
+              'relative flex items-center justify-center gap-6 overflow-hidden px-6 py-16 sm:gap-12 md:gap-20 md:py-24 ' +
+              data.bgGradient
+            }
           >
-            <Spotlight />
-            <BgOverlay opacity={40} />
+            {data.devices.map((src, i) => (
+              <DeviceImage
+                key={src}
+                src={src}
+                alt={`${data.company} app screenshot ${i + 1}`}
+                className="h-[340px] sm:h-[480px] md:h-[560px]"
+                sizes="(min-width: 768px) 270px, 160px"
+              />
+            ))}
+            <div className="innerborder border-8-white absolute left-[20px] top-[20px] hidden h-[calc(100%-40px)] w-[calc(100%-40px)] border-8 opacity-30 sm:block"></div>
           </div>
-          <div
-            className={`relative col-span-6 flex min-h-[250px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat sm:min-h-[350px] md:col-span-3 md:min-h-[500px] lg:col-span-2 bg-project${data.key}2`}
-          >
-            <Spotlight />
-            <BgOverlay opacity={40} />
+        ) : (
+          <div className={'relative grid grid-cols-6 overflow-hidden'}>
+            <div
+              className={`relative col-span-6 flex min-h-[250px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat sm:min-h-[350px] md:col-span-3 md:min-h-[500px] lg:col-span-2 bg-project${data.key}1`}
+            >
+              <Spotlight />
+              <BgOverlay opacity={40} />
+            </div>
+            <div
+              className={`relative col-span-6 flex min-h-[250px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat sm:min-h-[350px] md:col-span-3 md:min-h-[500px] lg:col-span-2 bg-project${data.key}2`}
+            >
+              <Spotlight />
+              <BgOverlay opacity={40} />
+            </div>
+            <div
+              className={`relative col-span-6 flex min-h-[250px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat sm:min-h-[350px] md:col-span-6 md:min-h-[500px] lg:col-span-2 bg-project${data.key}3`}
+            >
+              <Spotlight />
+              <BgOverlay opacity={40} />
+            </div>
+            <div className="innerborder border-8-white absolute left-[20px] top-[20px] z-10 h-[calc(100%-40px)] w-[calc(100%-40px)] border-8 opacity-30"></div>
           </div>
-          <div
-            className={`relative col-span-6 flex min-h-[250px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat sm:min-h-[350px] md:col-span-6 md:min-h-[500px] lg:col-span-2 bg-project${data.key}3`}
-          >
-            <Spotlight />
-            <BgOverlay opacity={40} />
-          </div>
-          <div className="innerborder border-8-white absolute left-[20px] top-[20px] z-10 h-[calc(100%-40px)] w-[calc(100%-40px)] border-8 opacity-30"></div>
-        </div>
+        )}
         <div
           className="container mx-auto my-24 w-3/4 max-w-[700px] lg:w-1/2"
           dangerouslySetInnerHTML={{
@@ -150,19 +173,21 @@ export default function Page({ params }: { params: { slug: string } }) {
               __html: data.conclusion,
             }}
           />
-          <AnimateOnScrollDiv
-            variants={animationVariants.fadeInUp}
-            className={'mt-8 w-full md:mt-24'}
-          >
-            <div className="flex flex-col items-center justify-center gap-4 border-2 border-tanDarker bg-tan p-4 sm:p-8 md:gap-8 lg:flex-row">
-              <h3 className={'text-center font-heading text-3xl text-tanDarkest'}>
-                Download the <span className={'font-black'}>Case Study</span>
-              </h3>
-              <Link href={data.downloadUrl} target={'_blank'} className={'hover:!no-underline'}>
-                <Button variant={'tan'}>Download (PDF)</Button>
-              </Link>
-            </div>
-          </AnimateOnScrollDiv>
+          {data.downloadUrl && (
+            <AnimateOnScrollDiv
+              variants={animationVariants.fadeInUp}
+              className={'mt-8 w-full md:mt-24'}
+            >
+              <div className="flex flex-col items-center justify-center gap-4 border-2 border-tanDarker bg-tan p-4 sm:p-8 md:gap-8 lg:flex-row">
+                <h3 className={'text-center font-heading text-3xl text-tanDarkest'}>
+                  Download the <span className={'font-black'}>Case Study</span>
+                </h3>
+                <Link href={data.downloadUrl} target={'_blank'} className={'hover:!no-underline'}>
+                  <Button variant={'tan'}>Download (PDF)</Button>
+                </Link>
+              </div>
+            </AnimateOnScrollDiv>
+          )}
         </div>
         <Promise numColumns={2} />
         <div className="container mx-auto my-24 w-3/4 max-w-[700px] lg:w-1/2">

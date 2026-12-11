@@ -13,6 +13,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { slugify } from '@/utils/string.ts';
 import Link from 'next/link';
 import projectEntries from '@/data/ProjectData.ts';
+import { DeviceImage } from '@/components/ui/molecules/DeviceImage/DeviceImage';
 
 const testimonials = projectEntries.filter((x) => x.hasTestimonial);
 
@@ -54,14 +55,47 @@ export const Testimonials = () => {
 
   return (
     <>
-      <div id={'case-studies'} key={testimonial.company} className={'grid grid-cols-6 overflow-hidden'}>
-        <div
-          className={`relative col-span-6 flex min-h-[300px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat md:col-span-3 lg:col-span-2 bg-project${testimonial.key}1`}
-        >
-          <Spotlight />
-          <BgOverlay opacity={40} />
-          <div className="innerborder border-8-white absolute left-[20px] top-[20px] z-10 h-[calc(100%-40px)] w-[calc(100%-40px)] border-8 opacity-30"></div>
-        </div>
+      <div
+        id={'case-studies'}
+        key={testimonial.company}
+        className={'grid grid-cols-6 overflow-hidden'}
+      >
+        {testimonial.devices ? (
+          <div
+            className={
+              'relative col-span-6 min-h-[400px] overflow-hidden md:col-span-3 lg:col-span-2 lg:min-h-[462px] ' +
+              testimonial.bgGradient
+            }
+          >
+            {/* Secondary device: smaller, set back and to the right */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <DeviceImage
+                src={testimonial.devices[1]}
+                alt={`${testimonial.company} app screenshot`}
+                className="h-[60%] translate-x-[62%] translate-y-[14%] opacity-90"
+                sizes="180px"
+              />
+            </div>
+            {/* Primary device: larger, in front */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <DeviceImage
+                src={testimonial.devices[0]}
+                alt={`${testimonial.company} app home screen`}
+                className="h-[82%] -translate-x-[22%]"
+                sizes="240px"
+                priority
+              />
+            </div>
+          </div>
+        ) : (
+          <div
+            className={`relative col-span-6 flex min-h-[300px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat md:col-span-3 lg:col-span-2 bg-project${testimonial.key}1`}
+          >
+            <Spotlight />
+            <BgOverlay opacity={40} />
+            <div className="innerborder border-8-white absolute left-[20px] top-[20px] z-10 h-[calc(100%-40px)] w-[calc(100%-40px)] border-8 opacity-30"></div>
+          </div>
+        )}
         <div
           className={
             'relative col-span-6 flex min-h-[400px] flex-col items-center justify-center p-12 md:col-span-3 lg:col-span-2 lg:min-h-[462px] ' +

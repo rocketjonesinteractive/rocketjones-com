@@ -1,122 +1,94 @@
 'use client';
 
-import { ReactNode, useEffect, useState } from 'react';
-import { Button } from '@/components/ui/atoms/Button/Button';
-import ChevronDown from '@/../public/img/icons/chevron-down.svg';
-import { BgOverlay } from '@/components/ui/atoms/BgOverlay/BgOverlay';
+import { MouseEvent, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { scrollToElementId } from '@/utils/scroll';
 import { useAppStore } from '@/store/app.store';
 
 export const Hero = () => {
-  const { videoIsOpen, toggleVideoOpen } = useAppStore();
+  const { videoIsOpen } = useAppStore();
 
-  const [bgType] = useState<'image' | 'video'>('video');
-
+  // Lock page scroll while the video overlay (rendered on the home page) is open.
   useEffect(() => {
     document.body.classList.toggle('overflow-hidden', videoIsOpen);
   }, [videoIsOpen]);
 
   return (
-    <div
-      className={`relative flex min-h-screen items-center justify-center overflow-hidden bg-black pb-24 pt-[var(--header-height)] ${
-        bgType === 'image' ? 'bg-hero bg-cover bg-center bg-no-repeat' : ''
-      }`}
-    >
-      <BgOverlay />
-      <div className="container relative z-10 flex flex-col items-center px-4 text-center">
-        <HeroHeading>Stop Working Around Your Software</HeroHeading>
-        <HeroSubheading>Start Building It Around You</HeroSubheading>
-        <HeroDescriptionTop />
-        <HeroCTA />
+    <section className="relative mt-[var(--header-height)] flex w-full flex-col overflow-hidden bg-white lg:min-h-[730px] lg:flex-row">
+      <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0 z-0" />
+      <HeroCopy />
+      <HeroPhoto />
+    </section>
+  );
+};
+
+// Shared size/shape for the hero CTAs: 18px bold, 56px tall (grows to fit two lines below 600px).
+// On desktop (lg+) they drop to 14px / 48px so both fit side by side in the 440px copy column.
+const heroButton =
+  'flex min-h-[56px] w-full items-center justify-center rounded border-2 px-7 py-3 text-center font-heading text-lg font-bold leading-tight transition-colors min-[600px]:inline-flex min-[600px]:h-14 min-[600px]:w-auto min-[600px]:py-0 lg:h-12 lg:min-h-0 lg:whitespace-nowrap lg:px-4 lg:text-sm';
+
+const HeroCopy = () => {
+  const goToContact = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    scrollToElementId('contact');
+  };
+
+  return (
+    <div className="relative z-[1] flex flex-col justify-center gap-6 px-6 py-8 lg:w-[560px] lg:shrink-0 lg:py-14 lg:pl-16 lg:pr-14">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="block h-[3px] w-8 shrink-0 bg-red" />
+        <span className="font-heading text-xs font-bold uppercase leading-4 tracking-[0.12em] text-black">
+          Custom Software · Fort Collins, CO
+        </span>
       </div>
-      <ScrollDownArrow />
-      {bgType === 'video' && <HeroBgVideo />}
+
+      <h1 className="m-0 font-heading text-[32px] font-extrabold leading-[38px] tracking-[-0.01em] text-black min-[600px]:text-[44px] min-[600px]:leading-[50px]">
+        Stop working around your software. Start building it around you.
+      </h1>
+
+      <p className="m-0 font-body text-base leading-[25px] text-[#555555]">
+        Most software asks you to bend your business to fit it. We build software that fits your
+        business exactly, your workflows, your future, your goals. And with AI-assisted development
+        and a team of top-tier engineers, custom is more within reach than it&apos;s ever been.
+      </p>
+
+      <div className="mt-2 flex flex-col gap-3 min-[600px]:flex-row min-[600px]:flex-wrap">
+        <a
+          href="#contact"
+          onClick={goToContact}
+          className={`${heroButton} border-red bg-red text-white hover:bg-white hover:text-red`}
+        >
+          Tell us what&apos;s holding you back
+        </a>
+        <Link
+          href="/services"
+          className={`${heroButton} border-black bg-black text-white hover:bg-white hover:text-black`}
+        >
+          Explore services
+        </Link>
+      </div>
     </div>
   );
 };
 
-export const HeroHeading = ({ children }: { children: ReactNode }) => {
+const HeroPhoto = () => {
   return (
-    <h2
-      className={
-        'relative inline-block font-heading text-lg font-bold uppercase tracking-widest text-white sm:text-xl md:text-2xl ' +
-        "before:absolute before:left-[-40px] before:top-1/2 before:h-[2px] before:w-[30px] before:bg-red before:content-[''] " +
-        "after:absolute after:right-[-40px] after:top-1/2 after:h-[2px] after:w-[30px] after:bg-red after:content-['']"
-      }
-    >
-      {children}
-    </h2>
-  );
-};
-
-export const HeroSubheading = ({ children }: { children: ReactNode }) => {
-  return (
-    <h3 className="my-6 font-heading text-2xl font-extrabold leading-tight text-white md:text-4xl lg:text-5xl">
-      {children}
-    </h3>
-  );
-};
-
-export const HeroDescriptionTop = () => {
-  return (
-    <div className={'mx-auto mb-10 max-w-5xl font-heading text-base leading-relaxed text-white/90 [text-wrap:balance] md:text-xl'}>
-      Give your team software built for your future. With cutting edge development tools and a team of seasoned
-      engineers, we put high quality, custom software within reach.
-    </div>
-  );
-};
-
-export const HeroDescriptionBottom = () => {
-  return (
-    <div className={'mx-auto mt-10 max-w-3xl font-heading text-base leading-relaxed text-white/90 [text-wrap:balance] md:text-xl'}>
-      Rocket Jones is a full-service development agency for businesses that depend on web technology. We partner with you to upgrade old sites and systems, get everything connected, automate routine work, and build custom tools where it makes sense.
-    </div>
-  );
-};
-
-export const HeroCTA = () => {
-  return (
-    <div className={'flex flex-col gap-4 sm:flex-row'}>
-      <Button variant={'secondary'} onClick={() => scrollToElementId('contact')}>
-        Tell Us What&apos;s Holding You Back
-      </Button>
-    </div>
-  );
-};
-
-export const ScrollDownArrow = () => {
-  return (
-    <div
-      className={
-        'absolute bottom-[20px] z-10 hidden h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-[18px] bg-red text-white transition-all hover:scale-125 hover:bg-white hover:text-red lg:flex lg:bottom-[80px]'
-      }
-      onClick={() => scrollToElementId('case-studies')}
-    >
-      <ChevronDown />
-    </div>
-  );
-};
-
-const HeroBgVideo = () => {
-  return (
-    <div className="absolute bottom-0 left-0 right-0 top-0 z-0 overflow-hidden">
-      <video
-        loop={true}
-        autoPlay={true}
-        playsInline={true}
-        muted={true}
-        width="960"
-        preload="none"
-        src="/video/hero-bg.mp4"
-        poster={'/img/hero-bg-poster.jpg'}
-        className={
-          'absolute bottom-0 right-0 min-h-full w-auto min-w-full max-w-none translate-x-[calc((100%-100vw)/2)] transform'
-          //'absolute z-[1] min-h-full w-auto min-w-full max-w-none' + ' right-[50%] mr-[-65%]' // "center" for original rocket video
-        }
-      >
-        <source type="video/mp4" src="/video/hero-bg.mp4" />
-        <source type="video/webm" src="/video/hero-bg.webm" />
-      </video>
+    <div className="relative z-[1] order-first w-full lg:order-none lg:flex lg:flex-1 lg:items-center lg:pb-12 lg:pr-16 lg:pt-12">
+      {/* Border sits on this wrapper so the inner box keeps the photo's exact aspect ratio. */}
+      <div className="w-full border-b-[6px] border-red lg:border-b-0 lg:border-l-[6px]">
+        <div className="relative aspect-[5486/2968] w-full">
+          <Image
+            src="/img/hero-team-conference.jpg"
+            alt="The Rocket Jones team laughing together around a conference table"
+            fill
+            priority
+            sizes="(min-width: 1024px) calc(100vw - 624px), 100vw"
+            className="object-cover"
+            style={{ objectPosition: '30% 50%' }}
+          />
+        </div>
+      </div>
     </div>
   );
 };

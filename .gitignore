@@ -41,3 +41,5 @@ tsconfig.tsbuildinfo
 # ide
 .idea
 .iml
+# local working files (inspiration, content notes)
+/dev/

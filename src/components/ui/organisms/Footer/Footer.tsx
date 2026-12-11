@@ -3,6 +3,14 @@
 import Image from 'next/image';
 import { useState } from 'react';
 
+const FOOTER_LINKS = [
+  { name: 'Services', href: '/services' },
+  { name: 'Website Care Plans', href: '/care/wordpress' },
+  { name: 'PHP Rescue and App Care', href: '/care/php' },
+  { name: 'Podcast', href: '/podcast' },
+  { name: 'Free Website and PHP Check', href: '/check' },
+];
+
 export const Footer = () => {
   const [logoType, setLogoType] = useState<'old' | 'new'>('new');
 
@@ -44,8 +52,16 @@ export const Footer = () => {
           <div className="text-md font-heading font-semibold uppercase text-white">
             Cloud, Web & Mobile &bull; Custom Apps
           </div>
+          <div className="my-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs uppercase">
+            {FOOTER_LINKS.map((link) => (
+              <a key={link.href} href={link.href} className={'footer-link underline'}>
+                {link.name}
+              </a>
+            ))}
+          </div>
           <div className="text-xs uppercase">
-            &copy; 2023 Rocket Jones Interactive &nbsp; &nbsp;| &nbsp; &nbsp;
+            {/* Year updates automatically. */}
+            &copy; {new Date().getFullYear()} Rocket Jones Interactive &nbsp; &nbsp;| &nbsp; &nbsp;
             <a href={'/privacy-policy'} className={'footer-link underline'}>
               Privacy Policy
             </a>

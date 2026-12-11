@@ -9,7 +9,7 @@ export const SectionHeading = ({
   title,
   titleClassName = 'text-black',
 }: {
-  caption: string;
+  caption?: string;
   title: string | ReactNode;
   titleClassName?: string;
 }) => {
@@ -18,7 +18,7 @@ export const SectionHeading = ({
       variants={animationVariants.fadeInUp}
       className={'section-heading mb-16 text-center font-heading'}
     >
-      <div className={'uppercase text-red'}>{caption}</div>
+      {caption && <div className={'uppercase text-red'}>{caption}</div>}
       <div className={`px-2 text-[36px] leading-tight [text-wrap:balance] ${titleClassName}`}>{title}</div>
       <div className="mx-auto mt-2 w-[60px] border-b-2 border-b-red"></div>
     </AnimateOnScrollDiv>

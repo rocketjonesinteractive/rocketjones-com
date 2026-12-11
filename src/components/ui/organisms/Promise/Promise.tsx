@@ -40,7 +40,7 @@ export const Promise = ({ numColumns = 3 }: { numColumns?: 2 | 3 }) => {
         </AnimateOnScrollDiv>
       </div>
       <div
-        className={`bg-black-pattern relative col-span-6 px-8 py-16 md:col-span-3 lg:px-12 ${
+        className={`relative col-span-6 bg-black px-8 py-16 md:col-span-3 lg:px-12 ${
           numColumns === 2 ? 'lg:col-span-3' : 'lg:col-span-2'
         }`}
       >

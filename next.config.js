@@ -19,7 +19,6 @@ const nextConfig = {
     // prettier-ignore
     return [
       {'source': '/portfolio', 'destination': '/', 'permanent': true},
-      {'source': '/services', 'destination': '/', 'permanent': true},
       {'source': '/testing', 'destination': '/', 'permanent': true},
       {'source': '/toolkit', 'destination': '/', 'permanent': true},
       {'source': '/about', 'destination': '/', 'permanent': true},

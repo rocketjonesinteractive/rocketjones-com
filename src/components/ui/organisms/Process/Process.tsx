@@ -8,71 +8,82 @@ import { useAppStore } from '@/store/app.store';
 import { scrollToElementId } from '@/utils/scroll.ts';
 import { Button } from '../../atoms/Button/Button';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export const Process = () => {
   return (
-    <Section id={'process'}>
-      <SectionHeading
-        caption={'Solutions at Every Stage'}
-        title={
-          <>
-            The Rocket <span className={'font-semibold'}>Process</span>
-          </>
-        }
+    <div className="relative w-full overflow-hidden bg-white">
+      {/* Dot grid matching the homepage hero, fading in from invisible at the top to full
+          strength near the bottom, then softly out at the bottom edge.
+          The tiles below are opaque so dots stay in the background. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle,#C9C9C9_1.2px,transparent_1.7px)] bg-[length:24px_24px] [-webkit-mask-image:linear-gradient(180deg,transparent_0%,#000_80%,transparent_100%)] [mask-image:linear-gradient(180deg,transparent_0%,#000_80%,transparent_100%)]"
       />
-      <div className="mx-4 grid gap-4 md:mx-8 md:grid-cols-2 md:gap-8 xl:grid-cols-4">
-        <ProcessTile
-          title={'Explore + Imagine'}
-          description={
-            'Some clients come to us knowing exactly what they need, but most come with a vision or an idea that hasn’t taken shape. We genuinely enjoy this stage: identifying the possibilities, defining the scope, and finding the right approach together. Most projects can be scoped quickly at no charge. Larger projects may involve a paid Discovery phase, but we’ll always tell you that upfront.'
+      <Section id={'process'} className={'relative z-[1] !pb-10 lg:!pb-16'}>
+        <SectionHeading
+          caption={'Solutions at Every Stage'}
+          title={
+            <>
+              The Rocket <span className={'font-semibold'}>Process</span>
+            </>
           }
-          stage={1}
-          animDelay={0.2}
-          videoId={'210969509'}
-          videoTitle={'Rocket Jones: Stage 1: Explore + Imagine'}
         />
-        <ProcessTile
-          title={'Plan + Sketch'}
-          description={
-            'Once we’ve agreed on the right path, we put it on paper in a detailed spec document, like an architect’s blueprint. We walk through it with you so there are no surprises. You’ll know exactly what’s being built, why, and exactly what it costs before anything starts. If the plan calls for wireframes or visuals, this is where we build them.'
-          }
-          stage={2}
-          animDelay={0.4}
-          videoId={'211012114'}
-          videoTitle={'Rocket Jones: Stage 2: Plan + Sketch'}
-        />
-        <ProcessTile
-          title={'Build + Test'}
-          description={
-            'With the plan approved, construction begins. Our engineers pair deep technical experience with modern, AI-assisted development, which means we move faster and keep costs lower, without cutting corners on the craft. You’ll participate in scheduled reviews and testing along the way to make sure the finished product hits the mark.'
-          }
-          stage={3}
-          animDelay={0.6}
-          videoId={'211013296'}
-          videoTitle={'Rocket Jones: Stage 3: Build + Test'}
-        />
-        <ProcessTile
-          title={'Support + Scale'}
-          description={
-            'Launch is the beginning, not the finish line. Technology changes, and so will your business, so we stay on to monitor, adjust, and grow what we built together. We’re proud of the fact that our average client relationship lasts over eight years.'
-          }
-          stage={4}
-          animDelay={0.8}
-          videoId={'211017138'}
-          videoTitle={'Rocket Jones: Stage 4: Support + Scale'}
-        />
-      </div>
-      <AnimateOnScrollDiv variants={animationVariants.fadeInUp} className={'mt-4 w-full md:mt-8'}>
-        <div className="bg-tan border-tanDarker mx-4 flex flex-col items-center justify-center gap-4 border-2 p-4 sm:p-8 md:mx-8 md:gap-8 lg:flex-row">
-          <h3 className={'text-tanDarkest text-center font-heading text-3xl'}>
-            Start Your Project With A <span className={'font-black'}>Free Consultation</span>
-          </h3>
-          <Button variant={'tan'} onClick={() => scrollToElementId('contact')}>
-            Schedule Now
-          </Button>
+        <div className="mx-4 grid gap-4 md:mx-8 md:grid-cols-2 md:gap-8 xl:grid-cols-4">
+          <ProcessTile
+            title={'Explore + Imagine'}
+            description={
+              'Some clients know exactly what they need. Most bring an idea that hasn’t taken shape yet, and that’s where we love to start. Together we explore the possibilities and define the scope. You’ll walk away with a clear direction and a ballpark estimate, with no obligation to move forward.'
+            }
+            stage={1}
+            animDelay={0.2}
+            videoId={'210969509'}
+            videoTitle={'Rocket Jones: Stage 1: Explore + Imagine'}
+          />
+          <ProcessTile
+            title={'Plan + Sketch'}
+            description={
+              'We turn the agreed direction into a detailed spec, like an architect’s blueprint, with wireframes or visuals if needed. We walk you through it, so before anything starts you know exactly what’s being built, why, and what it costs.'
+            }
+            stage={2}
+            animDelay={0.4}
+            videoId={'211012114'}
+            videoTitle={'Rocket Jones: Stage 2: Plan + Sketch'}
+          />
+          <ProcessTile
+            title={'Build + Test'}
+            description={
+              'With the plan approved, we build. Our engineers pair deep experience with AI-assisted development, so we move faster and keep costs down without cutting corners. Scheduled reviews and testing keep you involved and the product on target.'
+            }
+            stage={3}
+            animDelay={0.6}
+            videoId={'211013296'}
+            videoTitle={'Rocket Jones: Stage 3: Build + Test'}
+          />
+          <ProcessTile
+            title={'Support + Scale'}
+            description={
+              'Launch is the beginning, not the finish line. As technology and your business change, we stay on to monitor, adjust, and grow what we built together. Our Care Services keep your software secure, up to date, and running smoothly. It’s why our average client stays with us over eight years.'
+            }
+            stage={4}
+            animDelay={0.8}
+            link={{ text: 'Learn about care and support', href: '/services#care' }}
+            videoId={'211017138'}
+            videoTitle={'Rocket Jones: Stage 4: Support + Scale'}
+          />
         </div>
-      </AnimateOnScrollDiv>
-    </Section>
+        <AnimateOnScrollDiv variants={animationVariants.fadeInUp} className={'mt-4 w-full md:mt-8'}>
+          <div className="mx-4 flex flex-col items-center justify-center gap-4 border-2 border-[#C4DBF5] bg-[#EAF3FC] p-4 sm:p-8 md:mx-8 md:gap-8 lg:flex-row">
+            <h3 className={'text-center font-heading text-3xl text-[#2A5C9A]'}>
+              Start Your Project With A <span className={'font-black'}>Free Consultation</span>
+            </h3>
+            <Button variant={'primary'} onClick={() => scrollToElementId('contact')}>
+              Schedule Now
+            </Button>
+          </div>
+        </AnimateOnScrollDiv>
+      </Section>
+    </div>
   );
 };
 
@@ -83,7 +94,9 @@ const ProcessTile = ({
   animDelay,
   videoId,
   videoTitle,
+  link,
 }: {
+  link?: { text: string; href: string };
   title: string;
   description: string;
   stage: number;
@@ -97,7 +110,7 @@ const ProcessTile = ({
     <AnimateOnScrollDiv variants={addDelay(animationVariants.processTile, animDelay ?? 0)}>
       <div
         className={
-          'group h-full border-2 border-greyOutline shadow-none transition-all duration-500 hover:border-transparent hover:shadow-2xl'
+          'group h-full border-2 border-greyOutline bg-white shadow-none transition-all duration-500 hover:border-transparent hover:shadow-2xl'
         }
       >
         <div className="flex h-full flex-col items-center justify-between p-8 text-center">
@@ -123,6 +136,16 @@ const ProcessTile = ({
             {/*</div>*/}
             <div className={'text-sm leading-relaxed'}>{description}</div>
           </div>
+          {link && (
+            <Link
+              href={link.href}
+              className={
+                'mt-6 text-sm font-semibold text-black underline transition-colors hover:text-red'
+              }
+            >
+              {link.text}
+            </Link>
+          )}
         </div>
       </div>
     </AnimateOnScrollDiv>

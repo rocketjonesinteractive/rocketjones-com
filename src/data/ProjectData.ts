@@ -9,7 +9,14 @@ export interface ProjectEntry {
   testimonialAuthorTitle: string;
   testimonialQuote: string;
   testimonialQuoteFontSize: number;
-  downloadUrl: string;
+  /** PDF download. Omit to hide the "Download Case Study" buttons. */
+  downloadUrl?: string;
+  /**
+   * Phone screenshots cropped to the device edge (828x1746), shown on `bgGradient` in place of
+   * the bg-project{key}1-3 cover photos. In the home page banner the first is shown large with
+   * the second smaller behind it; on the project page they sit side by side.
+   */
+  devices?: [string, string];
   logoUrl: string;
   logoWidth: number;
   logoHeight: number;
@@ -21,6 +28,70 @@ export interface ProjectEntry {
 }
 
 const data: ProjectEntry[] = [
+  {
+    id: 4,
+    key: 'Trivent',
+    company: 'Trivent Safety Consulting',
+    title: 'Putting a Safety Expert in Every Worker’s Pocket',
+    title2:
+      'How Trivent Safety Consulting leveraged native mobile technology and AI to bring their expertise to the jobsite.',
+    caption:
+      'The TriventGO mobile app puts AI-powered OSHA answers and certified safety experts in every worker’s pocket.',
+    testimonialAuthorName: 'Bryan McClure',
+    testimonialAuthorTitle: 'CEO',
+    testimonialQuote:
+      'Working with Rocket Jones to bring TriventGo to life was an outstanding experience from start to finish. Their pricing was transparent, the entire process was simple and seamless, and they handled the complexities of getting our app approved by both Apple and Google. What impressed me most was their flexibility and willingness to adapt as our vision evolved. They made what could have been a complicated process feel effortless. I highly recommend Rocket Jones!',
+    testimonialQuoteFontSize: 15,
+    devices: ['/img/client-images/trivent-phone-1.jpg', '/img/client-images/trivent-phone-2.jpg'],
+    logoUrl: '/img/client-logos/trivent.svg',
+    logoWidth: 220,
+    logoHeight: 50,
+    bgGradient: 'bg-gradient-to-tr from-[#0b1640] to-[#2847b8]',
+    body: ` \
+      <h2>About Trivent</h2> \
+      <p>Trivent Safety Consulting is a national leader in job site safety training. Led by Bryan McClure from their headquarters in Wheat Ridge, Colorado, their team of dedicated professionals delivers OSHA training and certifications, from rigging and fall protection to confined space and HAZWOPER, along with safety staffing and on-site audits for workers and firms across construction industries.</p> \
+      <p>The thoughtful approach that they use with their clients carried over into this project, as made evident by the app’s features outlined below. We truly enjoyed working with Bryan and his team to make their vision a reality, and we are proud to be a small part of the great impact they continue to have on the construction industry nationwide.</p> \
+      <h2>Dedicated to Saving Lives</h2> \
+      <p>Touring their headquarters made it clear: there’s no messing around when it comes to job site safety. Trivent operates a dedicated training facility capable of staging almost any scenario a worker might encounter. It’s hands-on, realistic, and serious, and it reflects how the team works: with integrity, deep expertise, and genuine care about getting every worker home safe every day.</p> \
+      <h2>What Was Needed</h2> \
+      <p>The Trivent team saw the opportunity to use a mobile app with modern features to place their expertise closer to their clients when it’s needed the most: on the jobsite, when no instructor is around. Trivent wanted a mobile app that would:</p> \
+      <ul> \
+      <li>Give users fast, trustworthy answers grounded in OSHA standards</li> \
+      <li>Put a certified Trivent expert’s eyes on real hazards without waiting for a site visit</li> \
+      <li>Keep certifications up to date</li> \
+      <li>Deliver toolbox talks and training content on demand</li> \
+      <li>Create recurring revenue and a natural path back to Trivent’s classes, staffing, and audits</li> \
+      </ul> \
+      <p>It also had to be simple enough to use in the field, and on brand.</p> \
+      <h2>The Process</h2> \
+      <p>Part of the Rocket Jones process is to begin with Discovery, which involves working alongside our client to map every screen, user flow, and access rule before writing a line of code. The build moved through staged milestones, with Trivent reviewing and signing off at each checkpoint. When their vision grew mid-project to include a content management web portal and wallet QR code capture, we scoped the additions transparently and got sign off through an addendum to the original Statement of Work. TriventGO went live on the Apple App Store and Google Play in September, and Trivent unveiled it at their annual Safety Summit, where Rocket Jones was honored to be in the room.</p> \
+      <h2>Designed to Look and Feel Like Trivent</h2> \
+      <p>The app opens onto video of Trivent’s training center, so users see the same place they may have received training. Trivent’s black, royal blue, and silver carry the brand, while a safety yellow accent is reserved for key highlights. Frosted glass tiles give the interface a modern, premium feel, and the whole experience lives on a single home screen built around TriventGO’s promise: Three Taps To A Safer Jobsite.</p> \
+      <h2>Inside the App</h2> \
+      <p>The app includes the following features, thoughtfully specified by Trivent to provide practical support to users:</p> \
+      <ul> \
+      <li><strong>Ask AI:</strong> A safety assistant that answers OSHA questions on the spot and cites the specific standard behind each answer.</li> \
+      <li><strong>Hazard Review:</strong> Users can snap a photo of a jobsite concern and get it reviewed by a certified Trivent consultant within 24 hours, with a one-tap path to book a full on-site audit.</li> \
+      <li><strong>My Certifications:</strong> Built in capability to track every cert in one place, with color-coded alerts and a “Book Refresher Now” button before anything expires. Users can also scan their certification wallet card’s QR code for instant access to their records.</li> \
+      <li><strong>Toolbox Talks:</strong> Free safety talks plus premium training modules, ready to use in the field.</li> \
+      <li><strong>Trivent Pro and For Teams:</strong> A paid monthly Pro tier unlocks unlimited AI questions, hazard reviews, and premium content, while For Teams opens the door for commercial and industrial firms.</li> \
+      </ul> \
+      <h2>AI Built Responsibly</h2> \
+      <p>When it comes to safety, a wrong answer can cost more than time. AI was incorporated with the need for accuracy at the forefront.</p> \
+      <ul> \
+      <li><strong>Responsible AI integration:</strong> Built on the Anthropic Claude API, scoped to OSHA 1910 and 1926, instructed to cite specific standards, and paired with a clear disclaimer to verify critical information. By design, the chat bot cannot deviate from the specified standards, ensuring the right information is conveyed with each request.</li> \
+      <li><strong>Human oversight of the AI:</strong> The admin portal enables Trivent staff to audit each chat session with the AI for quality, so they can see what workers are asking and how the assistant answers.</li> \
+      </ul> \
+      <h2>What Makes It Different</h2> \
+      <p>The TriventGO app is unique in that it offers both instant AI guidance for standard questions and a path for expert consultation when needed. Strategically, each feature leads back to Trivent’s services. An expiring certification leads to a refresher class, a hazard review leads to an on-site audit, and team interest leads to a conversation. The app is a powerful extension of Trivent’s business, connecting with clients and users wherever they may be.</p> \
+    `,
+    executiveSummary:
+      'Trivent Safety Consulting, a national leader in job site safety training based in Wheat Ridge, Colorado, partnered with Rocket Jones to build TriventGO: a native mobile app for iOS and Android, plus an admin web portal. Launched in September 2026, TriventGO puts Trivent’s expertise in workers’ hands on the jobsite, combining AI-powered OSHA answers, expert hazard reviews, certification tracking, and on-demand training, with every feature leading back to Trivent’s services.',
+    conclusion:
+      '<p>We really enjoyed this project and the relationship that we built with Bryan, Dax, and the Trivent team. It’s incredibly rewarding when we get to craft a tool that will have a clear, positive impact on its users as well as the company that envisioned it. Visiting Trivent’s headquarters and participating in their annual Safety Summit to see TriventGO announced was a highlight and an honor for our team.</p>' +
+      '<p>Have expertise you want in your customers’ hands? Rocket Jones has spent more than two decades building custom software for growing businesses like yours. Let’s talk.</p>',
+    hasTestimonial: true,
+  },
   {
     id: 1,
     key: 'Prosci',

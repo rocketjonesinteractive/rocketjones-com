@@ -319,3 +319,38 @@ blockquote {
         background-color: var(--color-tan);
     }
 }
+
+/* Homepage hero dot texture (decorative, pure CSS).
+   Stacked layout: dots behind the photo on top, fading out under the copy.
+   Side-by-side layout (lg+): faint behind the copy, full strength behind the photo. */
+.hero-dots {
+    background-image: radial-gradient(circle, #C9C9C9 1.2px, transparent 1.7px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.12) 80%);
+    mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.12) 80%);
+}
+
+@media (min-width: 1024px) {
+    .hero-dots {
+        -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.12) 25%, #000 75%);
+        mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.12) 25%, #000 75%);
+    }
+}
+
+/* Connected circuit-trace background for the homepage "Who We Are" (white, light
+   traces) and "What we do" (gray, white traces) sections. The seam image inside
+   "What we do" (circuit-seam-gray.svg) carries traces across the boundary. */
+.circuit-traces,
+.circuit-traces-gray {
+    background-repeat: repeat;
+    background-size: 720px 480px;
+    background-position: center top;
+}
+
+.circuit-traces {
+    background-image: url('/img/pattern-circuit.svg');
+}
+
+.circuit-traces-gray {
+    background-image: url('/img/pattern-circuit-gray.svg');
+}
