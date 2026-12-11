@@ -42,11 +42,16 @@ export default function PhpCarePage() {
           linkText={'Get a free PHP check.'}
         />
       )}
-      <PageHero caption={'PHP Rescue and App Care'} title={copy.hero.title} body={copy.hero.body}>
-        <ButtonLink href={'/check?type=php'} variant={'secondary'}>
+      <PageHero
+        plain
+        caption={'PHP Rescue and App Care'}
+        title={copy.hero.title}
+        body={copy.hero.body}
+      >
+        <ButtonLink href={'/check?type=php'} variant={'blueOutline'}>
           Get a Free PHP Check
         </ButtonLink>
-        <ButtonLink href={'#rescue'} variant={'secondary'}>
+        <ButtonLink href={'#rescue'} variant={'blueOutline'}>
           How Rescue Works
         </ButtonLink>
       </PageHero>

@@ -12,26 +12,55 @@ import { Button } from '@/components/ui/atoms/Button/Button.tsx';
 import Spotlight from '@/components/ui/organisms/Spotlight/Spotlight.tsx';
 import { BgOverlay } from '@/components/ui/atoms/BgOverlay/BgOverlay.tsx';
 
-export const Promise = ({ numColumns = 3 }: { numColumns?: 2 | 3 }) => {
+// `plain`: all-white version with no illustration (homepage experiment).
+// `compact`: plain, with no title and tighter spacing, for opening inside the hero list.
+export const Promise = ({
+  numColumns = 3,
+  plain: plainProp = false,
+  compact = false,
+}: {
+  numColumns?: 2 | 3;
+  plain?: boolean;
+  compact?: boolean;
+}) => {
+  const plain = plainProp || compact;
+  const showImage = numColumns === 3 && !plain;
+  const half = numColumns === 2 || plain;
   return (
-    <div className={'promise invert-selection grid grid-cols-6 overflow-hidden text-white'}>
+    <div
+      id={'promise'}
+      className={`promise grid grid-cols-6 overflow-hidden ${
+        compact
+          ? 'text-black'
+          : plain
+            ? 'border-y border-[#E2E2E2] bg-white text-black'
+            : 'invert-selection text-white'
+      }`}
+    >
       <div
-        className={`col-span-6 flex flex-col items-center justify-center bg-red p-16 text-center ${
-          numColumns === 2 ? 'lg:col-span-3' : 'lg:col-span-2'
-        }`}
+        className={`col-span-6 flex flex-col items-center justify-center text-center ${
+          compact ? 'px-8 pb-10 pt-6' : 'p-16'
+        } ${plain ? '' : 'bg-red'} ${half ? 'lg:col-span-3' : 'lg:col-span-2'}`}
       >
         <AnimateOnScrollDiv variants={animationVariants.promiseText} className={'relative'}>
+          {/* In the hero list, the item itself labels the section. */}
+          {!compact && (
+            <div
+              className={`relative z-[1] font-heading text-[36px] uppercase leading-tight ${
+                plain ? 'text-black' : 'text-white'
+              }`}
+            >
+              The <span className={'font-black'}>Rocket</span> Promise
+            </div>
+          )}
           <div
-            className={'relative z-[1] font-heading text-[36px] uppercase leading-tight text-white'}
+            className={`relative z-[1] leading-relaxed [text-wrap:balance] ${compact ? '' : 'mt-8'}`}
           >
-            The <span className={'font-black'}>Rocket</span> Promise
-          </div>
-          <div className={'relative z-[1] mt-8 leading-relaxed [text-wrap:balance]'}>
             We promise painless projects every time. The Rocket Jones team sincerely cares about the
             success of every project, and our work is founded on these three principles.
           </div>
           <Button
-            variant={'quinary'}
+            variant={plain ? 'blueOutline' : 'quinary'}
             onClick={() => scrollToElementId('contact')}
             className={'relative z-[1] mx-auto mt-8'}
           >
@@ -40,9 +69,11 @@ export const Promise = ({ numColumns = 3 }: { numColumns?: 2 | 3 }) => {
         </AnimateOnScrollDiv>
       </div>
       <div
-        className={`relative col-span-6 bg-black px-8 py-16 md:col-span-3 lg:px-12 ${
-          numColumns === 2 ? 'lg:col-span-3' : 'lg:col-span-2'
-        }`}
+        className={`relative col-span-6 px-8 md:col-span-3 lg:px-12 ${
+          compact ? 'pb-10 pt-6' : 'py-16'
+        } ${
+          plain ? 'border-t border-[#E2E2E2] md:border-l md:border-t-0' : 'bg-black'
+        } ${half ? 'lg:col-span-3' : 'lg:col-span-2'}`}
       >
         <div className="mx-4 flex flex-col items-start justify-center gap-4 md:mx-8 md:gap-8">
           <PromiseTile
@@ -71,7 +102,7 @@ export const Promise = ({ numColumns = 3 }: { numColumns?: 2 | 3 }) => {
           />
         </div>
       </div>
-      {numColumns === 3 && (
+      {showImage && (
         <div
           className={`relative col-span-6 flex min-h-[300px] items-center justify-center bg-zinc-800 bg-rocketLandscapeSquare bg-cover bg-top bg-no-repeat md:col-span-3 lg:col-span-2`}
         >

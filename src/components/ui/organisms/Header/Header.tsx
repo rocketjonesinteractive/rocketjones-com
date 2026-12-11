@@ -34,7 +34,7 @@ export const Header = () => {
         (isFixed ? '!fixed !top-[-130px] translate-y-[130px] shadow-lg !duration-700 ' : '')
       }
     >
-      <div className={'container flex h-full items-center justify-between'}>
+      <div className={'container flex h-full items-center justify-between lg:max-w-none lg:px-12'}>
         <Logo color={'dark'} />
         <MainNav color={'dark'} />
       </div>

@@ -7,7 +7,14 @@ declare global {
   var autoScrollTimeout: NodeJS.Timeout | undefined;
 }
 
+// Fired before scrolling. The homepage hero list listens for it, opens the section if it's one of
+// its collapsible ones, scrolls there itself and cancels the event.
+export const REVEAL_SECTION_EVENT = 'rj:reveal-section';
+
 export const scrollToElementId = (id: string) => {
+  const reveal = new CustomEvent(REVEAL_SECTION_EVENT, { detail: id, cancelable: true });
+  // No URL hash update here: Next's router would jump to the still-collapsed section.
+  if (!window.dispatchEvent(reveal)) return;
   const el = document.getElementById(id);
   if (el) {
     el.scrollIntoView({ behavior: 'smooth' });

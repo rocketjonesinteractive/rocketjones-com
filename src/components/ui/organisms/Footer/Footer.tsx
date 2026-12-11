@@ -11,23 +11,29 @@ const FOOTER_LINKS = [
   { name: 'Free Website and PHP Check', href: '/check' },
 ];
 
-export const Footer = () => {
+// `plain`: all-white version with no landscape image, no top divider and the logo hidden (its
+// space kept) (homepage experiment).
+export const Footer = ({ plain = false }: { plain?: boolean }) => {
   const [logoType, setLogoType] = useState<'old' | 'new'>('new');
 
   return (
     <>
-      <div>
-        <img
-          src={'/img/rocket-landscape-bg.jpg'}
-          alt={'Rocket Jones'}
-          width={1440}
-          height={775}
-          style={{ width: '100%' }}
-        />
-      </div>
+      {!plain && (
+        <div>
+          <img
+            src={'/img/rocket-landscape-bg.jpg'}
+            alt={'Rocket Jones'}
+            width={1440}
+            height={775}
+            style={{ width: '100%' }}
+          />
+        </div>
+      )}
       <div
         className={
-          'flex flex-col items-center justify-center overflow-hidden bg-black py-8 lg:py-16'
+          'flex flex-col justify-center overflow-hidden py-8 lg:py-16 ' +
+          // Plain: left-aligned with the hero text and list (same left padding).
+          (plain ? 'items-start bg-white px-6 text-black lg:pl-16' : 'items-center bg-black')
         }
       >
         {logoType === 'old' && (
@@ -40,19 +46,25 @@ export const Footer = () => {
         )}
         {logoType === 'new' && (
           <Image
-            src={`/img/rocket-jones-logo-white.svg`}
-            alt={'Rocket Jones Interactive'}
+            src={plain ? '/img/rocket-jones-logo.svg' : '/img/rocket-jones-logo-white.svg'}
+            alt={plain ? '' : 'Rocket Jones Interactive'}
+            aria-hidden={plain || undefined}
             width={207 * 2}
             height={32 * 2}
-            className={`max-h-[48px] w-full lg:max-h-[64px]`}
+            // Plain: invisible but still taking up its space.
+            className={`max-h-[48px] w-full lg:max-h-[64px] ${plain ? 'invisible' : ''}`}
             loading={'eager'}
           />
         )}
-        <div className="mt-8 text-center">
-          <div className="text-md font-heading font-semibold uppercase text-white">
+        <div className={`mt-8 ${plain ? 'text-left' : 'text-center'}`}>
+          <div
+            className={`text-md font-heading font-semibold uppercase ${plain ? 'text-black' : 'text-white'}`}
+          >
             Cloud, Web & Mobile &bull; Custom Apps
           </div>
-          <div className="my-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs uppercase">
+          <div
+            className={`my-4 flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase ${plain ? 'justify-start' : 'justify-center'}`}
+          >
             {FOOTER_LINKS.map((link) => (
               <a key={link.href} href={link.href} className={'footer-link underline'}>
                 {link.name}

@@ -3,8 +3,6 @@
 import Quote from '@/../public/img/icons/quote.svg';
 import { AnimateOnScrollDiv } from '@/components/ui/molecules/AnimateOnScrollDiv/AnimateOnScroll';
 import { animationVariants } from '@/utils/animations';
-import { BgOverlay } from '@/components/ui/atoms/BgOverlay/BgOverlay';
-import Spotlight from '@/components/ui/organisms/Spotlight/Spotlight';
 import Image from 'next/image';
 import { Button } from '@/components/ui/atoms/Button/Button.tsx';
 import ChevronDown from '../../../../../public/img/icons/chevron-down.svg';
@@ -13,11 +11,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { slugify } from '@/utils/string.ts';
 import Link from 'next/link';
 import projectEntries from '@/data/ProjectData.ts';
-import { DeviceImage } from '@/components/ui/molecules/DeviceImage/DeviceImage';
 
 const testimonials = projectEntries.filter((x) => x.hasTestimonial);
 
-export const Testimonials = () => {
+// `compact`: a small top gap and no fixed minimum height, for opening inside the hero list.
+export const Testimonials = ({ compact = false }: { compact?: boolean }) => {
   const [curIndex, setCurIndex] = useState(0);
   const [animationVariant, setAnimationVariant] = useState(animationVariants.testimonialNext);
   const [isPaused, setIsPaused] = useState(false);
@@ -58,53 +56,16 @@ export const Testimonials = () => {
       <div
         id={'case-studies'}
         key={testimonial.company}
-        className={'grid grid-cols-6 overflow-hidden'}
+        className={`grid grid-cols-6 overflow-hidden ${compact ? 'pt-6' : ''}`}
       >
-        {testimonial.devices ? (
-          <div
-            className={
-              'relative col-span-6 min-h-[400px] overflow-hidden md:col-span-3 lg:col-span-2 lg:min-h-[462px] ' +
-              testimonial.bgGradient
-            }
-          >
-            {/* Secondary device: smaller, set back and to the right */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <DeviceImage
-                src={testimonial.devices[1]}
-                alt={`${testimonial.company} app screenshot`}
-                className="h-[60%] translate-x-[62%] translate-y-[14%] opacity-90"
-                sizes="180px"
-              />
-            </div>
-            {/* Primary device: larger, in front */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <DeviceImage
-                src={testimonial.devices[0]}
-                alt={`${testimonial.company} app home screen`}
-                className="h-[82%] -translate-x-[22%]"
-                sizes="240px"
-                priority
-              />
-            </div>
-          </div>
-        ) : (
-          <div
-            className={`relative col-span-6 flex min-h-[300px] items-center justify-center bg-zinc-800 bg-cover bg-center bg-no-repeat md:col-span-3 lg:col-span-2 bg-project${testimonial.key}1`}
-          >
-            <Spotlight />
-            <BgOverlay opacity={40} />
-            <div className="innerborder border-8-white absolute left-[20px] top-[20px] z-10 h-[calc(100%-40px)] w-[calc(100%-40px)] border-8 opacity-30"></div>
-          </div>
-        )}
         <div
-          className={
-            'relative col-span-6 flex min-h-[400px] flex-col items-center justify-center p-12 md:col-span-3 lg:col-span-2 lg:min-h-[462px] ' +
-            testimonial.bgGradient
-          }
+          className={`relative col-span-6 flex flex-col items-center justify-center md:col-span-3 ${
+            compact ? '' : 'bg-white'
+          } ${compact ? 'min-h-[360px] px-12 pb-16 pt-6' : 'min-h-[400px] p-12 lg:min-h-[462px]'}`}
         >
           <AnimateOnScrollDiv
             variants={animationVariant}
-            className={'flex select-none flex-col items-center justify-center text-white'}
+            className={'flex select-none flex-col items-center justify-center text-black'}
           >
             <Image
               src={testimonial.logoUrl}
@@ -114,14 +75,16 @@ export const Testimonials = () => {
               style={{
                 width: testimonial.logoWidth,
                 height: testimonial.logoHeight,
+                // Client logos are white artwork; render them black on the white background.
+                filter: 'brightness(0)',
               }}
             />
-            <div className={'mt-8 px-8 text-center text-white [text-wrap:balance] md:px-12'}>
+            <div className={'mt-8 px-8 text-center text-black [text-wrap:balance] md:px-12'}>
               {testimonial.caption}
             </div>
             <Link href={`/projects/${slugify(testimonial.key)}`}>
               <Button
-                variant="quinary"
+                variant={compact ? 'blueOutline' : 'tertiary'}
                 className={'relative z-20 mt-8'}
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
@@ -132,14 +95,18 @@ export const Testimonials = () => {
           </AnimateOnScrollDiv>
           <IconButton
             IconComponent={<ChevronDown className={'rotate-90'} />}
-            className={'absolute left-4 z-20 md:left-8'}
+            className={
+              'absolute left-4 z-20 !bg-black/10 !text-black hover:!bg-red hover:!text-white md:left-8'
+            }
             onClick={goPrev}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           />
           <IconButton
             IconComponent={<ChevronDown className={'rotate-[270deg]'} />}
-            className={'absolute right-4 z-20 md:right-8'}
+            className={
+              'absolute right-4 z-20 !bg-black/10 !text-black hover:!bg-red hover:!text-white md:right-8'
+            }
             onClick={goNext}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -148,8 +115,8 @@ export const Testimonials = () => {
             {testimonials.map((t, i) => (
               <div
                 key={t.key}
-                className={`h-[20px] w-[20px] cursor-pointer rounded-full border-2 border-white opacity-30 hover:opacity-100 ${
-                  i === curIndex ? 'bg-white' : 'bg-transparent'
+                className={`h-[20px] w-[20px] cursor-pointer rounded-full border-2 border-black opacity-30 hover:opacity-100 ${
+                  i === curIndex ? 'bg-black' : 'bg-transparent'
                 }`}
                 onClick={() => gotoIndex(i)}
               ></div>
@@ -157,14 +124,14 @@ export const Testimonials = () => {
           </div>
         </div>
         <div
-          className={
-            'col-span-6 bg-gradient-to-br from-zinc-700 via-zinc-900 to-black p-12 uppercase md:col-span-6 lg:col-span-2'
-          }
+          className={`col-span-6 flex items-center border-t border-[#E2E2E2] uppercase md:col-span-3 md:border-l md:border-t-0 ${
+            compact ? '' : 'bg-white'
+          } ${compact ? 'px-12 py-10' : 'p-12'}`}
         >
           <AnimateOnScrollDiv variants={animationVariants.fadeIn}>
             <Quote className={'mb-2 text-red'} />
             <div
-              className={'font-heading font-medium leading-tight text-white'}
+              className={'font-heading font-medium leading-tight text-black'}
               style={{ fontSize: testimonial.testimonialQuoteFontSize + 'px' }}
             >
               {testimonial.testimonialQuote}

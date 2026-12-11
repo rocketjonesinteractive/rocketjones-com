@@ -7,7 +7,7 @@ import { careBand, Faq, Feature } from '@/data/CareData';
 
 // Building blocks shared by the care services pages and the homepage care band.
 
-type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'quaternary' | 'quinary' | 'tan';
+type ButtonVariant = NonNullable<Parameters<typeof buttonStyles>[0]>['variant'];
 
 export const ButtonLink = ({
   href,
@@ -25,18 +25,23 @@ export const ButtonLink = ({
   </Link>
 );
 
+// `plain`: white background with black text and no frame, instead of the red block.
 export const PageHero = ({
   caption,
   title,
   body,
   children,
+  plain = false,
 }: {
   caption: string;
   title: string;
   body?: string;
   children?: ReactNode;
+  plain?: boolean;
 }) => (
-  <div className={'invert-selection bg-red font-heading text-white'}>
+  <div
+    className={`font-heading ${plain ? 'bg-white text-black' : 'invert-selection bg-red text-white'}`}
+  >
     <div className="container relative overflow-hidden px-4 md:px-0">
       <div className={'relative z-[2] mx-auto max-w-3xl px-4 py-20 text-center'}>
         <div className="text-sm font-bold uppercase tracking-wider text-black">{caption}</div>
@@ -55,7 +60,9 @@ export const PageHero = ({
           </div>
         )}
       </div>
-      <div className="absolute left-[20px] top-[20px] z-[1] h-[calc(100%-40px)] w-[calc(100%-40px)] border-8 opacity-30 sm:left-[0px] sm:w-[calc(100%)]"></div>
+      {!plain && (
+        <div className="absolute left-[20px] top-[20px] z-[1] h-[calc(100%-40px)] w-[calc(100%-40px)] border-8 opacity-30 sm:left-[0px] sm:w-[calc(100%)]"></div>
+      )}
     </div>
   </div>
 );
@@ -136,12 +143,13 @@ export const CopySection = ({
   </Section>
 );
 
+// Flex-wrap so a short last row (e.g. 5 cards in rows of 3) stays centered.
 export const FeatureGrid = ({ items }: { items: Feature[] }) => (
-  <div className="mx-4 grid gap-4 md:mx-8 md:grid-cols-2 md:gap-8 xl:grid-cols-3">
+  <div className="mx-4 flex flex-wrap justify-center gap-4 md:mx-8 md:gap-8">
     {items.map((item) => (
       <div
         key={item.title}
-        className="h-full border-2 border-greyOutline p-8 text-center transition-all duration-500 hover:border-transparent hover:shadow-2xl"
+        className="w-full border-2 border-greyOutline p-8 text-center transition-all duration-500 hover:border-transparent hover:shadow-2xl md:w-[calc(50%-1rem)] xl:w-[calc(33.333%-1.334rem)]"
       >
         <div className="font-heading font-semibold uppercase tracking-wider text-black">
           {item.title}

@@ -3,7 +3,6 @@ import {
   BackToCare,
   ButtonLink,
   CareBreadcrumb,
-  CopySection,
   CtaBand,
   FaqList,
   FeatureGrid,
@@ -35,21 +34,17 @@ export default function WordPressCarePage() {
   return (
     <main id={'top'} className={'mt-[var(--header-height)]'}>
       <CareBreadcrumb page={'Website Care Plans'} />
-      <PageHero caption={'Website Care Plans'} title={copy.hero.title} body={copy.hero.body}>
-        <ButtonLink href={'#plans'} variant={'secondary'}>
+      <PageHero plain caption={'Website Care Plans'} title={copy.hero.title} body={copy.hero.body}>
+        <ButtonLink href={'#plans'} variant={'blueOutline'}>
           See the Plans
         </ButtonLink>
-        <ButtonLink href={'/check?type=wordpress'} variant={'secondary'}>
+        <ButtonLink href={'/check?type=wordpress'} variant={'blueOutline'}>
           Get a Free Site Check
         </ButtonLink>
       </PageHero>
 
-      <CopySection caption={'The Problem'} title={copy.problem.title}>
-        <p>{copy.problem.body}</p>
-      </CopySection>
-
       <Section className={'!pt-0'}>
-        <SectionHeading caption={'What Looked After Means'} title={'Everything your site needs'} />
+        <SectionHeading title={'Everything your site needs'} />
         <FeatureGrid items={copy.features} />
       </Section>
 

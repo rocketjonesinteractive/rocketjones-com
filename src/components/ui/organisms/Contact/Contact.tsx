@@ -20,27 +20,55 @@ declare global {
   }
 }
 
-export const Contact = () => {
+// `plain`: all-white version with no map photo or gradient (homepage experiment).
+// `compact`: plain, with no headings and tighter spacing, for opening inside the hero list.
+export const Contact = ({
+  plain: plainProp = false,
+  compact = false,
+}: {
+  plain?: boolean;
+  compact?: boolean;
+}) => {
+  const plain = plainProp || compact;
   return (
-    <div className={'grid overflow-hidden md:grid-cols-2'}>
-      <ContactDetails />
-      <ContactForm />
+    <div
+      className={`grid overflow-hidden md:grid-cols-2 ${
+        plain && !compact ? 'border-t border-[#E2E2E2]' : ''
+      }`}
+    >
+      <ContactDetails plain={plain} compact={compact} />
+      <ContactForm plain={plain} compact={compact} />
     </div>
   );
 };
 
-export const ContactDetails = () => {
+export const ContactDetails = ({
+  plain = false,
+  compact = false,
+}: {
+  plain?: boolean;
+  compact?: boolean;
+}) => {
   return (
-    <div className={'relative bg-map px-8 py-16 lg:px-16'}>
+    <div
+      className={`relative px-8 lg:px-16 ${compact ? 'pb-10 pt-6' : 'py-16'} ${
+        // In plain mode the contact rows' white icons, labels and dividers switch to black/grey.
+        plain
+          ? `border-b border-[#E2E2E2] ${compact ? '' : 'bg-white'} text-black md:border-b-0 md:border-r [&_.border-b]:!border-b-[#E2E2E2] [&_.text-white]:!text-black`
+          : 'bg-map'
+      }`}
+    >
       <div className={'relative z-10'}>
-        <SectionHeading
-          caption={'Location'}
-          title={
-            <span className={'text-white'}>
-              Contact <span className={'font-semibold'}>Details</span>
-            </span>
-          }
-        />
+        {!compact && (
+          <SectionHeading
+            caption={'Location'}
+            title={
+              <span className={plain ? 'text-black' : 'text-white'}>
+                Contact <span className={'font-semibold'}>Details</span>
+              </span>
+            }
+          />
+        )}
         <AnimateOnScrollDiv variants={animationVariants.contactMethod}>
           <ContactMethod
             ContactIcon={MarkerPin}
@@ -72,12 +100,18 @@ export const ContactDetails = () => {
           />
         </AnimateOnScrollDiv>
       </div>
-      <BgOverlay opacity={80} />
+      {!plain && <BgOverlay opacity={80} />}
     </div>
   );
 };
 
-export const ContactForm = () => {
+export const ContactForm = ({
+  plain = false,
+  compact = false,
+}: {
+  plain?: boolean;
+  compact?: boolean;
+}) => {
   const initialValues = {
     name: '',
     email: '',
@@ -127,7 +161,7 @@ export const ContactForm = () => {
           if (typeof window !== 'undefined' && window.dataLayer) {
             window.dataLayer.push({
               event: 'form_submission',
-              form_name: 'contact_form'
+              form_name: 'contact_form',
             });
           }
         })
@@ -171,17 +205,23 @@ export const ContactForm = () => {
 
   return (
     <div
-      className={'px-8 py-16 lg:px-16 ' + 'bg-gradient-to-r from-gray-100 to-gray-300'}
+      className={
+        'px-8 lg:px-16 ' +
+        (compact ? 'pb-10 pt-6 ' : 'py-16 ') +
+        (plain ? (compact ? '' : 'bg-white') : 'bg-gradient-to-r from-gray-100 to-gray-300')
+      }
       id={'contact'}
     >
-      <SectionHeading
-        caption={'Free Consultation'}
-        title={
-          <>
-            Get <span className={'font-semibold'}>Started</span>
-          </>
-        }
-      />
+      {!compact && (
+        <SectionHeading
+          caption={'Free Consultation'}
+          title={
+            <>
+              Get <span className={'font-semibold'}>Started</span>
+            </>
+          }
+        />
+      )}
       <AnimateOnScrollDiv variants={animationVariants.contactFormInput}>
         <>
           {showSubmitSuccess && (
@@ -249,7 +289,7 @@ export const ContactForm = () => {
               />
               <div className={'mt-8 flex justify-center'}>
                 <Button
-                  variant={'tertiary'}
+                  variant={compact ? 'blueOutline' : 'tertiary'}
                   type={'submit'}
                   disabled={submitting}
                   className={'max-h-[42px]'}

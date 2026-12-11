@@ -55,6 +55,23 @@ export const buttonStyles = cva(
           'hover:border-black',
           'hover:text-black',
         ],
+        // Contact blue (#006BA6, as in the "Free Consultation" ribbon), e.g. the header "Contact us".
+        blue: [
+          'bg-[#006BA6]',
+          'text-white',
+          'hover:bg-transparent',
+          'hover:border-[#006BA6]',
+          'hover:text-[#006BA6]',
+        ],
+        // Outline in the contact blue: blue text and border on white (so the homepage dot grid
+        // doesn't show through), filling blue on hover.
+        blueOutline: [
+          'bg-white',
+          'text-[#006BA6]',
+          '!border-[#006BA6]',
+          'hover:bg-[#006BA6]',
+          'hover:text-white',
+        ],
         tan: [
           'bg-transparent',
           'text-tanDarkest',

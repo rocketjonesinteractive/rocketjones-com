@@ -7,8 +7,10 @@ import { SectionHeading } from '@/components/ui/molecules/SectionHeading/Section
 import { AnimateOnScrollDiv } from '@/components/ui/molecules/AnimateOnScrollDiv/AnimateOnScroll';
 import { addDelay, animationVariants } from '@/utils/animations';
 import { buttonStyles } from '@/components/ui/atoms/Button/Button';
+import { scrollToElementId } from '@/utils/scroll';
 
-// Sections of the /services page. "#contact" is the free consultation form at the bottom of the page.
+// Sections of the /services page, opened from its hero list. "#contact" is the contact form,
+// also opened from that list.
 
 type Card = {
   title: string;
@@ -62,7 +64,8 @@ const careAndSupport: Card[] = [
   },
 ];
 
-// Page links use next/link; same-page anchors (#contact) use a plain <a> so the browser jumps.
+// Page links use next/link; same-page anchors (#contact) go through scrollToElementId, so the
+// hero list opens that section instead of the browser jumping to it while it's closed.
 const SmartLink = ({
   href,
   className,
@@ -73,7 +76,14 @@ const SmartLink = ({
   children: ReactNode;
 }) =>
   href.startsWith('#') ? (
-    <a href={href} className={className}>
+    <a
+      href={href}
+      className={className}
+      onClick={(e) => {
+        e.preventDefault();
+        scrollToElementId(href.slice(1));
+      }}
+    >
       {children}
     </a>
   ) : (
@@ -83,33 +93,6 @@ const SmartLink = ({
   );
 
 const smallLinkClass = 'text-sm text-black underline transition-colors hover:text-red';
-
-export const ServicesJumpLinks = () => (
-  <nav aria-label={'On this page'} className={'font-heading text-sm font-bold uppercase'}>
-    <ul
-      className={
-        'flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-2'
-      }
-    >
-      {[
-        { text: 'Custom Development', href: '#custom-development' },
-        { text: 'Care and Support', href: '#care' },
-        { text: 'Hosting', href: '#hosting' },
-      ].map((link, i) => (
-        <li key={link.href} className={'flex items-center gap-4'}>
-          {i > 0 && (
-            <span aria-hidden className={'hidden text-black/40 sm:inline'}>
-              |
-            </span>
-          )}
-          <a href={link.href} className={'underline-offset-4 hover:text-black hover:underline'}>
-            {link.text}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-);
 
 const CardGrid = ({ cards }: { cards: Card[] }) => (
   // Flex-wrap so a short last row (5 cards in rows of 3) stays centered.
@@ -129,7 +112,7 @@ const CardGrid = ({ cards }: { cards: Card[] }) => (
           {card.button && (
             <SmartLink
               href={card.button.href}
-              className={`${buttonStyles({ variant: 'tertiary' })} mt-8`}
+              className={`${buttonStyles({ variant: 'blueOutline' })} mt-8`}
             >
               {card.button.text}
             </SmartLink>
@@ -145,18 +128,22 @@ const CardGrid = ({ cards }: { cards: Card[] }) => (
   </div>
 );
 
-const Intro = ({ children }: { children: ReactNode }) => (
+const Intro = ({ children, compact }: { children: ReactNode; compact: boolean }) => (
   <p
-    className={'mx-auto -mt-6 mb-12 max-w-3xl px-4 text-center leading-relaxed [text-wrap:pretty]'}
+    className={`mx-auto max-w-3xl px-4 text-center leading-relaxed [text-wrap:pretty] ${
+      compact ? 'mb-6' : '-mt-6 mb-12'
+    }`}
   >
     {children}
   </p>
 );
 
-export const CustomDevelopmentSection = () => (
-  <Section id={'custom-development'} className={'!pb-10 lg:!pb-16'}>
-    <SectionHeading caption={'Services'} title={'Custom Development'} />
-    <Intro>
+// `compact` (all three sections): no heading and tighter spacing, for opening inside the
+// services page hero list.
+export const CustomDevelopmentSection = ({ compact = false }: { compact?: boolean }) => (
+  <Section id={'custom-development'} className={compact ? '!pb-10 !pt-6' : '!pb-10 lg:!pb-16'}>
+    {!compact && <SectionHeading caption={'Services'} title={'Custom Development'} />}
+    <Intro compact={compact}>
       Senior engineers working with AI-assisted tools, so custom software gets built faster and for
       less than you might expect.
     </Intro>
@@ -164,10 +151,12 @@ export const CustomDevelopmentSection = () => (
   </Section>
 );
 
-export const CareSupportSection = () => (
-  <Section id={'care'} className={'!py-10 lg:!py-16'}>
-    <SectionHeading caption={'Care and Support'} title={'Your website and apps, looked after.'} />
-    <Intro>
+export const CareSupportSection = ({ compact = false }: { compact?: boolean }) => (
+  <Section id={'care'} className={compact ? '!pb-10 !pt-6' : '!py-10 lg:!py-16'}>
+    {!compact && (
+      <SectionHeading caption={'Care and Support'} title={'Your website and apps, looked after.'} />
+    )}
+    <Intro compact={compact}>
       Most software doesn&apos;t fail all at once. It drifts out of date until it becomes an easy
       target. We keep it safe, current and working, so you don&apos;t have to think about it.
     </Intro>
@@ -178,15 +167,15 @@ export const CareSupportSection = () => (
   </Section>
 );
 
-export const HostingSection = () => (
-  <Section id={'hosting'} className={'!py-10 px-4 lg:!py-16'}>
+export const HostingSection = ({ compact = false }: { compact?: boolean }) => (
+  <Section id={'hosting'} className={compact ? 'px-4 !pb-10 !pt-6' : '!py-10 px-4 lg:!py-16'}>
     <AnimateOnScrollDiv
       variants={animationVariants.fadeInUp}
       className={
         'mx-4 flex w-full max-w-5xl flex-col items-center gap-6 border-2 border-greyOutline p-8 text-center md:mx-8 md:p-12'
       }
     >
-      <div className={'font-heading uppercase text-red'}>Hosting</div>
+      {!compact && <div className={'font-heading uppercase text-red'}>Hosting</div>}
       <p className={'max-w-3xl text-lg leading-relaxed [text-wrap:pretty]'}>
         White-glove hosting for your application, or we&apos;ll work with the hosting provider you
         already use and build a plan around your requirements. WordPress sites are hosted on Kinsta
@@ -196,31 +185,9 @@ export const HostingSection = () => (
         </Link>
         .
       </p>
-      <a href={'#contact'} className={buttonStyles({ variant: 'primary' })}>
+      <SmartLink href={'#contact'} className={buttonStyles({ variant: 'blueOutline' })}>
         Ask About Hosting
-      </a>
+      </SmartLink>
     </AnimateOnScrollDiv>
   </Section>
-);
-
-export const ServicesClosingCta = () => (
-  <div className={'overflow-hidden bg-black px-8 py-16'}>
-    <div className="container flex flex-col items-center justify-center gap-6 text-center">
-      <h2 className={'font-heading text-[28px] font-black text-white [text-wrap:balance]'}>
-        Not sure what you need?
-      </h2>
-      <p className={'max-w-2xl text-white/80 [text-wrap:pretty]'}>
-        Tell us what&apos;s holding you back. We&apos;ll listen first, then point you in the right
-        direction.
-      </p>
-      <div className={'flex flex-col items-center gap-4 sm:flex-row'}>
-        <a href={'#contact'} className={buttonStyles({ variant: 'primary' })}>
-          Schedule a Free Consultation
-        </a>
-        <Link href={'/check'} className={buttonStyles({ variant: 'quinary' })}>
-          Get a Free Website and PHP Check
-        </Link>
-      </div>
-    </div>
-  </div>
 );

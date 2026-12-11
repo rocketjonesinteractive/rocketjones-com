@@ -34,8 +34,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   // Podcast launches the week of Jan 4, 2027.
   { name: 'Podcast', id: 'podcast', href: '/podcast', showFrom: '2027-01-04' },
-  { name: 'About', id: 'about' },
-  { name: 'Blog', id: 'blog' },
+  { name: 'Blog', id: 'blog', href: '/blog' },
 ];
 
 const isLive = (item: NavItem) =>
@@ -62,7 +61,7 @@ export const MainNav = ({ color }: { color: 'light' | 'dark' }) => {
     setIsOpen(false);
   };
 
-  // "Get Started" goes to the free consultation form: on this page if it has one, else the homepage's.
+  // "Contact us" goes to the free consultation form: on this page if it has one, else the homepage's.
   const goToContact = () => {
     setIsOpen(false);
     if (document.getElementById('contact')) scrollToElementId('contact');
@@ -169,8 +168,8 @@ export const MainNav = ({ color }: { color: 'light' | 'dark' }) => {
             </li>
           ))}
           <li>
-            <Button id="link-contact-mobile" onClick={goToContact}>
-              Get Started
+            <Button id="link-contact-mobile" variant={'blueOutline'} onClick={goToContact}>
+              Contact us
             </Button>
           </li>
         </ul>
@@ -221,8 +220,8 @@ export const MainNav = ({ color }: { color: 'light' | 'dark' }) => {
           </li>
         ))}
         <li>
-          <Button id="link-contact" onClick={goToContact}>
-            Get Started
+          <Button id="link-contact" variant={'blueOutline'} onClick={goToContact}>
+            Contact us
           </Button>
         </li>
       </ul>

@@ -93,30 +93,19 @@ const columns: Column[] = [
   },
 ];
 
-export const WhatWeDo = () => (
-  // No overflow-hidden here: the seam connector reaches 160px up into "Who We Are".
-  // The homepage wraps both sections in an overflow-x clip instead.
-  <div className="relative w-full bg-[#EBEBEB]">
-    <div
-      aria-hidden="true"
-      className="circuit-traces-gray pointer-events-none absolute inset-0 z-0"
-    />
-    {/* Its y=160 line sits exactly on the boundary with the section above. */}
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img
-      src={'/img/circuit-seam-gray.svg'}
-      alt={''}
-      aria-hidden="true"
-      className={
-        'pointer-events-none absolute left-1/2 top-[-160px] z-0 h-[340px] w-[1440px] max-w-none -translate-x-1/2'
-      }
-    />
-    <Section id={'what-we-do'} className={'relative z-[1] !py-14 px-4 lg:!pb-24 lg:!pt-0'}>
-      <SectionHeading title={'What we do'} />
+// `compact`: no heading and tighter spacing, for opening inside the hero list so it fits one
+// desktop window.
+export const WhatWeDo = ({ compact = false }: { compact?: boolean }) => (
+  <div className={`relative w-full ${compact ? '' : 'bg-white'}`}>
+    <Section
+      id={'what-we-do'}
+      className={`relative z-[1] px-4 ${compact ? '!pb-10 !pt-6' : '!py-14 lg:!pb-24 lg:!pt-0'}`}
+    >
+      {!compact && <SectionHeading title={'What we do'} />}
       <p
-        className={
-          'mx-auto -mt-6 mb-12 max-w-3xl text-center leading-relaxed text-[#555555] [text-wrap:pretty]'
-        }
+        className={`mx-auto max-w-3xl text-center leading-relaxed text-[#555555] [text-wrap:pretty] ${
+          compact ? 'mb-6' : '-mt-6 mb-12'
+        }`}
       >
         Design, development, hosting and care, all handled by one experienced team.
       </p>
@@ -129,9 +118,9 @@ export const WhatWeDo = () => (
             className={'[&>*]:h-full'}
           >
             <div
-              className={
-                'flex h-full flex-col border-2 border-greyOutline bg-white p-8 transition-all duration-500 hover:border-transparent hover:shadow-2xl'
-              }
+              className={`flex h-full flex-col border-2 border-greyOutline bg-white transition-all duration-500 hover:border-transparent hover:shadow-2xl ${
+                compact ? 'p-6' : 'p-8'
+              }`}
             >
               {/* Fixed height keeps the three cards aligned when a heading wraps on narrower screens. */}
               <div className={'flex min-h-[48px] items-center gap-4'}>
@@ -142,9 +131,13 @@ export const WhatWeDo = () => (
                   {col.title}
                 </h3>
               </div>
-              <div className="my-4 w-[60px] border-b-2 border-b-red"></div>
+              <div
+                className={`w-[60px] border-b-2 border-b-red ${compact ? 'my-3' : 'my-4'}`}
+              ></div>
               <p className={'text-sm leading-relaxed'}>{col.sentence}</p>
-              <ul className={'mb-8 mt-6 flex-1 space-y-3 text-sm'}>
+              <ul
+                className={`flex-1 text-sm ${compact ? 'mb-4 mt-4 space-y-2' : 'mb-8 mt-6 space-y-3'}`}
+              >
                 {col.items.map((item) => (
                   <li key={item.text} className={'flex items-start gap-3'}>
                     <span className={'mt-[7px] h-2 w-2 shrink-0 bg-red'} aria-hidden />
@@ -170,12 +163,17 @@ export const WhatWeDo = () => (
         ))}
       </div>
 
-      <Link href={'/services'} className={`${buttonStyles({ variant: 'primary' })} mt-12`}>
+      <Link
+        href={'/services'}
+        className={`${buttonStyles({ variant: 'blueOutline' })} ${compact ? 'mt-6' : 'mt-12'}`}
+      >
         See All Services
       </Link>
       <Link
         href={'/check'}
-        className={'mt-6 text-center text-sm text-black underline transition-colors hover:text-red'}
+        className={`text-center text-sm text-black underline transition-colors hover:text-red ${
+          compact ? 'mt-4' : 'mt-6'
+        }`}
       >
         Not sure what you&apos;re running? Get a free website and PHP check.
       </Link>
