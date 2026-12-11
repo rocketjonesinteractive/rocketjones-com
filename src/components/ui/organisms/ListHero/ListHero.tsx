@@ -10,6 +10,45 @@ import { REVEAL_SECTION_EVENT, scrollToElementId } from '@/utils/scroll';
 
 export type ListHeroLink = { name: string; id: string };
 
+// Whether a click landed on or inside something matching `selector`. Uses the event's path as it
+// was when the click happened, so a click that re-renders its own element away (the case studies'
+// arrows swap the slide they sit in) still counts as a click inside the open section.
+const clickedInside = (e: Event, selector: string) =>
+  e.composedPath().some((node) => node instanceof Element && node.matches(selector));
+
+// Coming Back to the list: when a link inside an open section leads to another page, the open item
+// and scroll position are saved, and the browser's Back button (in-app navigation or a full page
+// load) brings the page back with that item open at the same spot instead of at the top.
+const RETURN_KEY = 'rj:list-hero-return';
+type ReturnSpot = { path: string; id: string; y: number };
+let lastBackNav = 0;
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => (lastBackNav = Date.now()));
+  const nav = performance.getEntriesByType?.('navigation')[0] as
+    PerformanceNavigationTiming | undefined;
+  if (nav?.type === 'back_forward') lastBackNav = Date.now();
+}
+
+const saveReturnSpot = (spot: ReturnSpot) => {
+  try {
+    sessionStorage.setItem(RETURN_KEY, JSON.stringify(spot));
+  } catch {}
+};
+
+// The saved spot for this page, if the visitor just came Back to it. Read once, then cleared.
+const takeReturnSpot = (): ReturnSpot | null => {
+  try {
+    const raw = sessionStorage.getItem(RETURN_KEY);
+    if (!raw) return null;
+    const spot = JSON.parse(raw) as ReturnSpot;
+    if (spot.path !== window.location.pathname) return null;
+    sessionStorage.removeItem(RETURN_KEY);
+    return Date.now() - lastBackNav < 3000 ? spot : null;
+  } catch {
+    return null;
+  }
+};
+
 export const ListHero = ({
   eyebrow,
   title,
@@ -39,8 +78,7 @@ export const ListHero = ({
   useEffect(() => {
     if (!subOpen) return;
     const onClick = (e: globalThis.MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('a, button, input, textarea, select, label, [data-keeps-sub-line]'))
+      if (clickedInside(e, 'a, button, input, textarea, select, label, [data-keeps-sub-line]'))
         return;
       setSubOpen(false);
     };
@@ -197,6 +235,36 @@ const SectionList = ({
 
   // Clicking an openable item opens its section; clicking it again closes it.
   const [openIds, setOpenIds] = useState<string[]>([]);
+  // True while reopening a section after Back, so it appears at once instead of animating.
+  const [restoring, setRestoring] = useState(false);
+
+  // Remember the open item when one of its section's links leaves for another page.
+  useEffect(() => {
+    const onClick = (e: globalThis.MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+        '[data-section-panel] a[href]',
+      );
+      if (!a || a.target === '_blank' || a.pathname === window.location.pathname) return;
+      const li = a.closest('li[data-item-id]');
+      const id = li?.getAttribute('data-item-id');
+      if (id) saveReturnSpot({ path: window.location.pathname, id, y: window.scrollY });
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
+
+  // Back on this page: reopen that item and return to where the visitor was.
+  useEffect(() => {
+    const spot = takeReturnSpot();
+    if (!spot || !panels[spot.id]) return;
+    setRestoring(true);
+    setOpenIds([spot.id]);
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: spot.y, behavior: 'instant' as ScrollBehavior });
+      setRestoring(false);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // The landing arrows (arrowIds) go away for good once any item has been opened.
   const [arrowsDone, setArrowsDone] = useState(false);
@@ -209,9 +277,9 @@ const SectionList = ({
   useEffect(() => {
     if (!openIds.length) return;
     const onClick = (e: globalThis.MouseEvent) => {
-      const target = e.target as HTMLElement | null;
       if (
-        target?.closest(
+        clickedInside(
+          e,
           'a, button, input, textarea, select, label, [data-section-panel], [data-keeps-sub-line]',
         )
       )
@@ -302,7 +370,7 @@ const SectionList = ({
             );
           const open = openIds.includes(link.id);
           return (
-            <li key={link.id}>
+            <li key={link.id} data-item-id={link.id}>
               <div className={rowClass}>
                 <a
                   href={`#${link.id}`}
@@ -324,9 +392,9 @@ const SectionList = ({
               {/* Grid rows 0fr -> 1fr animates to the section's natural height, so the space
                   opened always fits it and the items below shift down by exactly that much. */}
               <div
-                className={`grid transition-[grid-template-rows,visibility] duration-500 ease-out ${
-                  open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'
-                }`}
+                className={`grid transition-[grid-template-rows,visibility] ease-out ${
+                  restoring ? 'duration-0' : 'duration-500'
+                } ${open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
                 aria-hidden={!open}
               >
                 <div className="min-h-0 overflow-hidden" data-section-panel>
